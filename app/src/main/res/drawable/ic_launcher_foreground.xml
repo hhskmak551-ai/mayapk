@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Notebook page -->
+    <path
+        android:fillColor="#FFF5E1"
+        android:pathData="M34,26h30c2.2,0 4,1.8 4,4v48c0,2.2 -1.8,4 -4,4H34c-2.2,0 -4,-1.8 -4,-4V30c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Notebook lines -->
+    <path
+        android:strokeColor="#C8A96A"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M37,38h20 M37,46h20 M37,54h20 M37,62h14" />
+    <!-- Golden feather quill -->
+    <path
+        android:fillColor="#F5C451"
+        android:pathData="M78,24c-8,4 -16,13 -20,23l-4,15l4,2l12,-9c7,-8 12,-18 8,-31z" />
+    <path
+        android:strokeColor="#8A6112"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M54,64 L74,28" />
+</vector>
