@@ -33,6 +33,12 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      - name: Read app version
+        id: app_version
+        run: |
+          VERSION=$(grep -E 'versionName = "' app/build.gradle.kts | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -59,11 +65,12 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-build.${{ github.run_number }}
-          name: Notein v1.0.0 (Build ${{ github.run_number }})
+          tag_name: v${{ steps.app_version.outputs.version }}-build.${{ github.run_number }}
+          name: Notein v${{ steps.app_version.outputs.version }} (Build ${{ github.run_number }})
           body: |
-            Notein – ملاحظاتي native Android notes app.
+            Notein – ملاحظاتي v${{ steps.app_version.outputs.version }} native Android notes app.
             Built automatically from commit ${{ github.sha }}.
+            Download app-release.apk (recommended) or app-debug.apk below.
           files: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
