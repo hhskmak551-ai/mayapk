@@ -47,7 +47,11 @@ class ImportExportManager(
     }
 
     private fun plainNote(note: NoteEntity): NoteBackupDto {
-        val text = if (note.isLocked) CryptoManager.decryptText(note.content) else note.content
+        val text = if (note.isLocked) {
+            // Never leak ciphertext or silently decrypt locked data in a background export.
+            // The UI must first obtain PIN/biometric approval and pass only unlocked notes.
+            ""
+        } else note.content
         return NoteBackupDto(
             id = note.id,
             title = note.title,
@@ -295,13 +299,17 @@ class ImportExportManager(
 
             val now = System.currentTimeMillis()
             val toInsert = items.mapNotNull { item ->
-                val fp = "${item.title.trim()}|${item.content.trim()}"
+                val safeTitle = item.title.trim().take(240)
+                val safeContent = item.content.trim()
+                if (safeTitle.isBlank() && safeContent.isBlank()) return@mapNotNull null
+
+                val fp = "$safeTitle|$safeContent"
                 if (!seenFingerprints.add(fp)) null
                 else NoteEntity(
-                    title = item.title.ifBlank { "ملاحظة مستوردة" },
-                    content = item.content,
-                    category = item.category,
-                    createdAt = item.createdAt,
+                    title = safeTitle.ifBlank { "ملاحظة مستوردة" },
+                    content = safeContent,
+                    category = item.category.trim().ifBlank { "عام" }.take(80),
+                    createdAt = item.createdAt.takeIf { it > 0L } ?: now,
                     updatedAt = now
                 )
             }

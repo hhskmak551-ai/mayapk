@@ -9,7 +9,7 @@ object DeveloperConfig {
     const val APP_NAME_EN = "Notein"
     const val TAGLINE_AR = "تدوين .. تنظيم .. إبداع بلا حدود"
     const val TAGLINE_EN = "Write .. Organize .. Create Without Limits"
-    const val VERSION_NAME = "1.1.0"
+    const val VERSION_NAME = "1.2.0"
 
     // Editable developer details & URLs
     const val DEVELOPER_NAME_AR = "فريق تطوير ملاحظاتي"
